@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keil C51 AI MCU Platform</title>
+<link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1><span class="status-dot idle" id="statusDot"></span>Keil C51 AI MCU</h1>
+      <div class="status-text" id="statusText">就绪</div>
+    </div>
+    <div class="timer" id="timer"></div>
+  </div>
+
+  <div class="config-summary" id="configSummary"></div>
+
+  <div class="env-check" id="envPanel"></div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>USB-TTL 设备</h2>
+      <div id="devicesPanel"><div class="empty-hint">点击"扫描设备"检测 USB-TTL</div></div>
+    </div>
+    <div class="panel">
+      <h2>MCU 信息</h2>
+      <div id="chipPanel"><div class="empty-hint">连接芯片后可检测</div></div>
+    </div>
+  </div>
+
+  <div class="burn-bar">
+    <label>端口</label>
+    <select id="burnPort"><option value="">-- 先扫描设备 --</option></select>
+    <label>芯片</label>
+    <select id="burnChip">
+      <option value="auto">自动检测</option>
+      <option value="stc89c5xrc">STC89C5xRC</option>
+      <option value="stc89c5xrd+">STC89C5xRD+</option>
+      <option value="stc12c5a">STC12C5A</option>
+      <option value="stc15f">STC15F</option>
+      <option value="stc8a">STC8A</option>
+      <option value="stc8h">STC8H</option>
+    </select>
+    <button class="btn info" id="btnDetect" onclick="detectChip()">检测芯片</button>
+    <button class="btn flash" id="btnBurn" onclick="startBurn()">STC 烧录</button>
+  </div>
+
+  <div class="ai-bar">
+    <textarea id="aiPrompt" placeholder="描述你想让 AI 生成的代码..."></textarea>
+    <select id="aiChip">
+      <option value="stc89c52rc">STC89C52RC</option>
+      <option value="stc12c5a">STC12C5A</option>
+      <option value="stc15f">STC15F</option>
+      <option value="stc8h">STC8H</option>
+      <option value="auto">自动检测</option>
+    </select>
+    <button class="btn info" id="btnAiGen" onclick="startAiGen()">AI 生成</button>
+  </div>
+
+  <div class="config-bar">
+    <label>项目目录</label>
+    <input id="cfgPath" placeholder="E:\my51" />
+    <label>项目文件</label>
+    <input id="cfgFile" placeholder="project.uvproj" style="max-width:180px" />
+    <label>芯片</label>
+    <select id="cfgChip">
+      <option value="stc89c52rc">STC89C52RC</option>
+      <option value="stc89c51rc">STC89C51RC</option>
+      <option value="at89c51">AT89C51</option>
+      <option value="auto">自动检测</option>
+    </select>
+    <button class="btn" onclick="saveConfig()">保存配置</button>
+  </div>
+
+  <div class="actions">
+    <button class="btn info" id="btnEnv" onclick="checkEnv()">环境检测</button>
+    <button class="btn info" id="btnDevices" onclick="scanDevices()">扫描设备</button>
+    <button class="btn build" id="btnBuild" onclick="startBuild()">编译 (Build)</button>
+    <button class="btn flash" id="btnFlashKeil" onclick="startFlashKeil()">Keil Flash 命令</button>
+    <button class="btn ai" id="btnPipeline" onclick="startPipeline()">一键流水线</button>
+    <button class="btn cancel" id="btnCancel" onclick="cancelBuild()" disabled>取消</button>
+  </div>
+
+  <div class="terminal" id="terminal">
+    <div class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9l3 3-3 3"/><line x1="13" y1="15" x2="17" y2="15"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span>点击"编译"或"扫描设备"开始</span>
+    </div>
+  </div>
+</div>
+<script src="/public/app.js"></script>
+</body>
+</html>

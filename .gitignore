@@ -1,0 +1,30 @@
+# Runtime logs
+logs/
+*.log
+
+# AI snapshots and task prompts
+snapshots/
+
+# Keil C51 build outputs
+demo/out/
+*.build_log.htm
+*.hex
+*.m51
+*.lst
+*.obj
+*.lnp
+*.plg
+
+# Keil user/session files
+*.uvgui.*
+*.uvopt
+
+# Local environment
+node_modules/
+.env
+.env.*
+
+# OS/editor files
+Thumbs.db
+Desktop.ini
+.vscode/
